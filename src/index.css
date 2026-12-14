@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   BRAND TOKENS: the only place colours, fonts and shadows are defined.
+   Source: Website/DESIGN.md (Khelo Tech landing design system v1.1).
+   Use them in JSX as Tailwind classes, e.g. bg-purple-500, text-ink-600,
+   border-line, bg-night-950, font-mono, shadow-e2.
+   ========================================================================= */
+@theme {
+  /* Fonts: Satoshi for everything, Geist Mono for numbers, scores, times */
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Khelo Purple: the system */
+  --color-purple-50: #f4eefd;
+  --color-purple-100: #e6d7fb;
+  --color-purple-200: #d2b8f7;
+  --color-purple-300: #bd98f1;
+  --color-purple-400: #a875eb;
+  --color-purple-500: #753fc9;
+  --color-purple-600: #6939b5;
+  --color-purple-700: #5c32a0;
+  --color-purple-800: #4e2a89;
+  --color-purple-900: #3f2271;
+
+  /* Sprint Gold: the athlete / the moment. Max 10% of a viewport, never as text on white */
+  --color-gold-50: #fff8e8;
+  --color-gold-200: #ffe49a;
+  --color-gold-400: #ffc94e;
+  --color-gold-500: #febd3d;
+  --color-gold-600: #e4a734;
+  --color-gold-800: #9c7423;
+
+  /* Neutrals */
+  --color-ink-900: #20202d;
+  --color-ink-600: #646474;
+  --color-line: #e2dfeb;
+  --color-mist: #f6f5fa;
+
+  /* Night surfaces (hero, CTA) */
+  --color-night-950: #0b081a;
+  --color-night-900: #160b35;
+  --color-night-700: #2a1d57;
+  --color-night-text: #c4c0cc;
+
+  /* Soft status tints (used instead of saturated red/orange) */
+  --color-clash-50: #fcf0f2;
+  --color-clash-300: #e3a3ae;
+  --color-clash-700: #9b2c3f;
+  --color-rest-50: #fff4dc;
+  --color-rest-300: #f0c97a;
+  --color-rest-700: #7a5200;
+  --color-ok-50: #e9f6ee;
+  --color-ok-700: #116b31;
+
+  /* Purple-tinted elevation, never black */
+  --shadow-e1: 0 1px 2px rgba(32, 32, 45, 0.06);
+  --shadow-e2: 0 8px 24px rgba(63, 34, 113, 0.08);
+  --shadow-e3: 0 24px 64px rgba(63, 34, 113, 0.16);
+}
+
+/* ---- Base ---------------------------------------------------------------- */
+html {
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  @apply bg-white font-sans text-ink-900 antialiased;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+:focus-visible {
+  outline: 2px solid var(--color-purple-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.on-night :focus-visible {
+  outline-color: var(--color-gold-400);
+}
+
+/* Stadium Glow: hero and final CTA */
+.bg-stadium {
+  background:
+    radial-gradient(circle at 50% -5%, rgba(117, 63, 201, 0.55), #140a32 50%),
+    linear-gradient(180deg, #160b35, #0b081a);
+}
+
+/* Type scale (DESIGN.md 4.2) */
+.t-display {
+  @apply text-[40px] leading-[1.1] font-bold tracking-[-0.02em] md:text-[56px] lg:text-[64px];
+}
+.t-h2 {
+  @apply text-[32px] leading-[1.2] font-bold tracking-[-0.015em] md:text-[44px] lg:text-[48px];
+}
+.t-h3 {
+  @apply text-[20px] leading-[1.3] font-bold tracking-[-0.01em] md:text-[24px];
+}
+.t-lead {
+  @apply text-[18px] leading-[1.5] md:text-[20px];
+}
+.t-eyebrow {
+  @apply text-[12px] leading-4 font-bold tracking-[0.08em] uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
