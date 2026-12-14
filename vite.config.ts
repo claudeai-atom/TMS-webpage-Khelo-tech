@@ -7,4 +7,5 @@ export default defineConfig({
   // GitHub Pages project sites are served below /<repository>/.
   base: '/TMS-webpage-Khelo-tech/',
   plugins: [react(), tailwindcss()],
+  build: { rollupOptions: { input: { index: 'index.source.html' } } },
 })
